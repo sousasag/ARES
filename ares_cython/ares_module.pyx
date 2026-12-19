@@ -13,7 +13,7 @@ cimport numpy as np
 cdef extern from "areslib.h":
   void fitngauss(double* t, double* y, double* sigma, long nvec, double* acoef, double* acoef_er, int para, int* status)
   void get_inner_data(double* x, double* y, long nx, double linha, double rejt, int* xi1, int* xi2)
-  void zeroscenterfind(double* y, double* iy, double* dy, double* ddy, int n, int* center, int* ncenter, double rejt)
+  void zeroscenterfind(double* y, double* iy, double* dy, double* ddy, int n, long int* center, long int* ncenter, double rejt)
   void smooth(double* vec, long n, int w, double* svec)
   int continuum_det5 (double* x, double* y, double* ynorm, long nxele, 
                       double* res, double tree, int plots_flag)
@@ -158,8 +158,8 @@ def zeroscenterfindpy(np.ndarray[double, ndim=1, mode="c"] y not None,
                   <double *> np.PyArray_DATA(dy),
                   <double *> np.PyArray_DATA(ddy),
                   y.shape[0],
-                  <int*> np.PyArray_DATA(center_c),
-                  <int*> np.PyArray_DATA(ncenter_c),
+                  <long int*> np.PyArray_DATA(center_c),
+                  <long int*> np.PyArray_DATA(ncenter_c),
                   rejt)
   centerout = center_c[0:ncenter_c[0]].copy()
   return centerout

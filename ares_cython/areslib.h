@@ -27,6 +27,7 @@
 #include "ngaussfdf.h"
 #include "filesio.h"
 #include "aresplot.h"
+#include <omp.h>
 #define max(a,b) (((a)>(b))?(a):(b))
 #ifdef  __cplusplus
 extern "C" {
@@ -38,7 +39,7 @@ void poly_fitn(double *, double *, double *, long, long, double *);
 int continuum_det5 (double *, double *, double *, long, double *, double, int);
 void deriv(double *, double *, double *, long);
 void smooth(double *, long, int, double *);
-void zeroscenterfind(double *, double *, double *, double *, int, int *, int *, double rejt);
+void zeroscenterfind(double *, double *, double *, double *, int, long int *, long int *, double rejt);
 double maxele_vec(double *, long);
 void fitngauss(double *, double *, double *, long,  double *, double *, int, int *);
 
@@ -560,7 +561,7 @@ void smooth(double vec[], long n, int w, double svec[]) {
 }
 
 
-void zeroscenterfind(double y[], double iy[], double dy[], double ddy[], int n, int center[], int *ncenter, double rejt) {
+void zeroscenterfind(double y[], double iy[], double dy[], double ddy[], int n, long int center[], long int *ncenter, double rejt) {
     double zerostot[n], contot[n], tutezerostot[n][2], maxdy;
     int ntot=0, nctot=0, ctot=0, i, centertot[n];
     int signal=0, signalc=0, signal_ant, signalc_ant;
